@@ -1,11 +1,48 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<Layout
-	title="About Us"
-	description=" "
-	pubDate={new Date()}
->
-	<p>Coming soon! Featuring: who we are, what we do.</p>
-</Layout>
+<BaseLayout title="About Us — LABRATS" description="">
+  <section class="about-page">
+    <div class="section-inner">
+      <h1>About Us</h1>
+
+      <p class="placeholder">[Insert full width picture here]</p>
+
+      <p>LABRATS was co-founded in January 2026 by Vania, Dora, Lydia, Mason, and Finley. We are a group of grade 12 students from Vancouver, Canada.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-page {
+    background-color: var(--color-bg-section);
+    padding: 4rem 2rem;
+  }
+
+  .section-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 2.25rem;
+    color: #1a1a2e;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: #1a1a2e;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 1.75rem;
+    }
+  }
+</style>

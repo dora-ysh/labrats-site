@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import teamPhoto from '../assets/images/teamphoto.jpg';
 ---
 
 <BaseLayout title="About Us — LABRATS" description="">
@@ -7,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="section-inner">
       <h1>About Us</h1>
 
-      <p class="placeholder">[Insert full width picture here]</p>
+      <Image src={teamPhoto} alt="Team Photo" class="team-photo" />
 
       <p>LABRATS was co-founded in January 2026 by Vania, Dora, Lydia, Mason, and Finley. We are a group of grade 12 students from Vancouver, Canada.</p>
     </div>
@@ -31,6 +33,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-size: 2.25rem;
     color: #1a1a2e;
     margin-bottom: 1.5rem;
+  }
+
+  .team-photo {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    display: block;
   }
 
   p {

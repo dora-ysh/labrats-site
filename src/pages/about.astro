@@ -9,9 +9,10 @@ import teamPhoto from '../assets/images/teamphoto.jpg';
     <div class="section-inner">
       <h1>About Us</h1>
 
-      <Image src={teamPhoto} alt="Team Photo" class="team-photo" />
-
-      <p>LABRATS was co-founded in January 2026 by Vania, Dora, Lydia, Mason, and Finley. We are a group of grade 12 students from Vancouver, Canada.</p>
+      <div class="about-content">
+        <Image src={teamPhoto} alt="Team Photo" class="team-photo" />
+        <p>LABRATS was co-founded in January 2026 by Vania, Dora, Lydia, Mason, and Finley. We are a group of grade 12 students from Vancouver, Canada.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -35,24 +36,39 @@ import teamPhoto from '../assets/images/teamphoto.jpg';
     margin-bottom: 1.5rem;
   }
 
+  .about-content {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
   .team-photo {
-    width: 100%;
+    width: 50%;
     height: auto;
     border-radius: 8px;
-    margin-bottom: 1.5rem;
     display: block;
+    flex-shrink: 0;
   }
 
   p {
     font-family: var(--font-serif);
     font-size: 1.1rem;
     color: #1a1a2e;
-    margin-bottom: 1rem;
+    margin: 0;
   }
 
   @media (max-width: 600px) {
     h1 {
       font-size: 1.75rem;
+    }
+
+    .about-content {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .team-photo {
+      width: 100%;
     }
   }
 </style>

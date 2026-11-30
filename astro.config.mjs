@@ -7,7 +7,6 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://labratsedu.ca',
-	base: '/labrats-site',
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{

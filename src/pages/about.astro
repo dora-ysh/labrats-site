@@ -2,6 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import teamPhoto from '../assets/images/teamphoto.jpg';
+
+const faqs = [
+  {
+    question: 'What is LABRATS?',
+    answer: 'LABRATS is a program dedicated to teaching youths science and STEM at Kerrisdale Community Centre. Our program was co-founded in January 2026 by Vania, Dora, Lydia, Mason, and Finley. We are a group of grade 12 students from Vancouver, Canada.',
+  },
+  {
+    question: 'What are classes like?',
+    answer: 'Classes are 1 hour 30 minutes long. Every class starts with a lesson explaining relevant science topics, followed by an activity. We provide all materials for the activities.',
+  },
+  {
+    question: 'My child has already been to LABRATS before. If we sign up for a second term, will activities repeat?',
+    answer: 'Nope, you're totally welcome to join us again and again! We try our best not to repeat anything we've done before. We may rarely do our best activities again, but we try to put a twist on it the second time.',
+  },
+  {
+    question: 'What is the age limit?',
+    answer: 'Our program is for kids aged 9–12. If your child is slightly outside the age range, you can contact us and we will decide on a case-by-case basis.',
+  },
+];
 ---
 
 <BaseLayout title="About Us — LABRATS" description="">
@@ -11,7 +30,19 @@ import teamPhoto from '../assets/images/teamphoto.jpg';
 
       <div class="about-content">
         <Image src={teamPhoto} alt="Team Photo" class="team-photo" />
-        <p>LABRATS was co-founded in January 2026 by Vania, Dora, Lydia, Mason, and Finley. We are a group of grade 12 students from Vancouver, Canada.</p>
+
+        <div class="faq-column">
+          <h2>FAQ</h2>
+
+          <div class="faq-list">
+            {faqs.map((faq) => (
+              <details class="faq-item">
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -36,9 +67,17 @@ import teamPhoto from '../assets/images/teamphoto.jpg';
     margin-bottom: 1.5rem;
   }
 
+  h2 {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 1.75rem;
+    color: #1a1a2e;
+    margin-bottom: 1rem;
+  }
+
   .about-content {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 2.5rem;
   }
 
@@ -50,11 +89,35 @@ import teamPhoto from '../assets/images/teamphoto.jpg';
     flex-shrink: 0;
   }
 
-  p {
+  .faq-column {
+    width: 50%;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+
+  .faq-item summary {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #1a1a2e;
+    cursor: pointer;
+  }
+
+  .faq-item p {
     font-family: var(--font-serif);
     font-size: 1.1rem;
     color: #1a1a2e;
-    margin: 0;
+    margin: 0.75rem 0 0;
   }
 
   @media (max-width: 600px) {
@@ -62,12 +125,17 @@ import teamPhoto from '../assets/images/teamphoto.jpg';
       font-size: 1.75rem;
     }
 
+    h2 {
+      font-size: 1.4rem;
+    }
+
     .about-content {
       flex-direction: column;
       gap: 1.5rem;
     }
 
-    .team-photo {
+    .team-photo,
+    .faq-column {
       width: 100%;
     }
   }
